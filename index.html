@@ -1,1 +1,120 @@
 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAHAKAL LIGHTS | Electrical & Decoration Services</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#0b1020;color:white;line-height:1.6}
+header{background:#111a30;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:bold;color:#ffc857}
+nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
+.hero{text-align:center;padding:75px 20px;background:linear-gradient(135deg,#17264b,#49316b,#101827)}
+.hero h1{font-size:38px;color:#ffc857;margin-bottom:12px}
+.hero p{font-size:17px;margin:12px auto;max-width:650px}
+.btn{display:inline-block;background:#ffc857;color:#151515;padding:12px 22px;border-radius:7px;text-decoration:none;font-weight:bold;margin:10px 5px}
+section{padding:48px 6%}
+h2{text-align:center;color:#ffc857;font-size:28px;margin-bottom:25px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#17213a;padding:22px;border-radius:12px;border:1px solid #344365}
+.card h3{color:#ffc857;margin-bottom:8px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.photo{height:145px;border-radius:10px;background:linear-gradient(135deg,#45305d,#bd8740);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-weight:bold}
+form{max-width:550px;margin:auto;background:#17213a;padding:22px;border-radius:12px}
+input,textarea,select{width:100%;padding:13px;margin:8px 0;border:0;border-radius:6px;font-size:15px}
+button{background:#ffc857;padding:13px 22px;border:0;border-radius:6px;font-weight:bold;width:100%;font-size:16px}
+footer{text-align:center;padding:25px;background:#111a30;color:#ddd}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">⚡ MAHAKAL LIGHTS</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#gallery">Gallery</a>
+<a href="#booking">Booking</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>MAHAKAL LIGHTS</h1>
+<h3>Decoration & Electrical Services</h3>
+<p>आपके घर, दुकान, शादी और हर खास अवसर के लिए शानदार लाइटिंग और इलेक्ट्रिकल सेवाएँ।</p>
+<a class="btn" href="#booking">Book a Service</a>
+<a class="btn" href="https://wa.me/919413572848">WhatsApp Us</a>
+</div>
+
+<section id="services">
+<h2>Our Services | हमारी सेवाएँ</h2>
+<div class="cards">
+<div class="card"><h3>⚡ Electrical Wiring</h3><p>घर और कमर्शियल वायरिंग एवं फिटिंग।</p></div>
+<div class="card"><h3>💡 LED Installation</h3><p>LED लाइट, फिटिंग और इंस्टॉलेशन।</p></div>
+<div class="card"><h3>🏠 Lighting Work</h3><p>Home और Commercial Lighting।</p></div>
+<div class="card"><h3>💍 Wedding Decoration</h3><p>शादी और फंक्शन की आकर्षक लाइटिंग।</p></div>
+<div class="card"><h3>🎉 Festival Lighting</h3><p>त्योहार और विशेष अवसरों की सजावट।</p></div>
+<div class="card"><h3>🎪 Stage & Pandal</h3><p>स्टेज, पंडाल और इवेंट डेकोरेशन।</p></div>
+</div>
+</section>
+
+<section id="gallery">
+<h2>Decoration Gallery</h2>
+<div class="gallery">
+<div class="photo">Wedding Lighting</div>
+<div class="photo">Stage Decoration</div>
+<div class="photo">Festival Lighting</div>
+<div class="photo">LED Decoration</div>
+</div>
+<p style="text-align:center;margin-top:15px">हमारी वास्तविक फोटो गैलरी अगले चरण में Supabase Storage से जोड़ी जाएगी।</p>
+</section>
+
+<section id="booking">
+<h2>Book Your Service</h2>
+<form onsubmit="sendBooking(event)">
+<input id="name" placeholder="आपका नाम / Your Name" required>
+<input id="phone" type="tel" placeholder="मोबाइल नंबर / Mobile Number" required>
+<select id="service" required>
+<option value="">सेवा चुनें / Select Service</option>
+<option>Electrical Wiring</option>
+<option>LED Light Installation</option>
+<option>Wedding Decoration</option>
+<option>Festival Lighting</option>
+<option>Stage & Pandal Decoration</option>
+<option>Other</option>
+</select>
+<input id="date" type="date">
+<textarea id="address" placeholder="पता और काम की जानकारी"></textarea>
+<button type="submit">Send Booking on WhatsApp</button>
+</form>
+</section>
+
+<footer>
+<h3>MAHAKAL LIGHTS</h3>
+<p>Decoration & Electrical Services | Jodhpur, Rajasthan</p>
+<p>Call: 9588935544</p>
+<p>WhatsApp: 9413572848</p>
+<p>© 2026 MAHAKAL LIGHTS. All Rights Reserved.</p>
+</footer>
+
+<script>
+function sendBooking(e){
+e.preventDefault();
+let n=document.getElementById('name').value;
+let p=document.getElementById('phone').value;
+let s=document.getElementById('service').value;
+let d=document.getElementById('date').value;
+let a=document.getElementById('address').value;
+let msg="MAHAKAL LIGHTS Booking%0AName: "+encodeURIComponent(n)+
+"%0AMobile: "+encodeURIComponent(p)+
+"%0AService: "+encodeURIComponent(s)+
+"%0ADate: "+encodeURIComponent(d)+
+"%0AAddress: "+encodeURIComponent(a);
+window.open("https://wa.me/919413572848?text="+msg,"_blank");
+}
+</script>
+</body>
+</html>
+
