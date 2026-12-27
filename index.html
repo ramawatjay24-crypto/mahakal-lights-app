@@ -43,7 +43,31 @@ h2{text-align:center;color:#ffc857;font-size:28px;margin-bottom:25px}
 input,textarea,select{width:100%;padding:13px;margin:8px 0;border:0;border-radius:6px;font-size:15px}
 button{background:#ffc857;padding:13px 22px;border:0;border-radius:6px;font-weight:bold;width:100%;font-size:16px}
 footer{text-align:center;padding:25px;background:#111a30;color:#ddd}
-  
+  #photoViewer{
+  display:none;
+  position:fixed;
+  z-index:9999;
+  inset:0;
+  background:rgba(0,0,0,0.95);
+  justify-content:center;
+  align-items:center;
+}
+#photoViewer img{
+  max-width:95%;
+  max-height:90vh;
+  object-fit:contain;
+}
+#photoViewer span{
+  position:absolute;
+  top:15px;
+  right:25px;
+  color:white;
+  font-size:40px;
+  cursor:pointer;
+}
+.gallery img{
+  cursor:pointer;
+}
 </style>
 </head>
 <body>
@@ -114,7 +138,11 @@ footer{text-align:center;padding:25px;background:#111a30;color:#ddd}
  </div> 
   
 </section>
-
+<div id="photoViewer" onclick="this.style.display='none'">
+  <span>&times;</span>
+  <img id="fullPhoto" src="">
+</div>
+  
 <section id="booking">
 <h2>Book Your Service</h2>
 <form onsubmit="sendBooking(event)">
@@ -142,7 +170,12 @@ footer{text-align:center;padding:25px;background:#111a30;color:#ddd}
 <p>WhatsApp: 9413572848</p>
 <p>© 2026 MAHAKAL LIGHTS. All Rights Reserved.</p>
 </footer>
-
+document.querySelectorAll('.gallery img').forEach(function(photo){
+  photo.onclick = function(){
+    document.getElementById('fullPhoto').src = this.src;
+    document.getElementById('photoViewer').style.display = 'flex';
+  };
+});
 <script>
 function sendBooking(e){
 e.preventDefault();
