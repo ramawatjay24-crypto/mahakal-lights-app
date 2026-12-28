@@ -185,13 +185,13 @@ footer{text-align:center;padding:25px;background:#111a30;color:#ddd}
 <p>WhatsApp: 9413572848</p>
 <p>© 2026 MAHAKAL LIGHTS. All Rights Reserved.</p>
 </footer>
+<script>
 document.querySelectorAll('.gallery img').forEach(function(photo){
-  photo.onclick = function(){
+  photo.addEventListener('click', function(){
     document.getElementById('fullPhoto').src = this.src;
     document.getElementById('photoViewer').style.display = 'flex';
-  };
+  });
 });
-<script>
 function sendBooking(e){
 e.preventDefault();
 let n=document.getElementById('name').value;
