@@ -43,7 +43,7 @@ h2{text-align:center;color:#ffc857;font-size:28px;margin-bottom:25px}
 input,textarea,select{width:100%;padding:13px;margin:8px 0;border:0;border-radius:6px;font-size:15px}
 button{background:#ffc857;padding:13px 22px;border:0;border-radius:6px;font-weight:bold;width:100%;font-size:16px}
 footer{text-align:center;padding:25px;background:#111a30;color:#ddd}
-  #photoViewer{
+#photoViewer{
   display:none;
   position:fixed;
   inset:0;
@@ -77,8 +77,8 @@ footer{text-align:center;padding:25px;background:#111a30;color:#ddd}
 .gallery img{
   cursor:pointer;
 }
-  cursor:pointer;
-}
+
+  
 </style>
 </head>
 <body>
@@ -184,10 +184,14 @@ footer{text-align:center;padding:25px;background:#111a30;color:#ddd}
 <script>
 document.querySelectorAll('.gallery img').forEach(function(photo){
   photo.addEventListener('click', function(){
-    document.getElementById('fullPhoto').src = this.src;
-    document.getElementById('photoViewer').style.display = 'flex';
+    let viewer = document.getElementById('photoViewer');
+    let fullPhoto = document.getElementById('fullPhoto');
+
+    fullPhoto.src = this.src;
+    viewer.style.display = 'flex';
   });
 });
+  
 function sendBooking(e){
 e.preventDefault();
 let n=document.getElementById('name').value;
