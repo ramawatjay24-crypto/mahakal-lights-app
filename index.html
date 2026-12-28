@@ -46,30 +46,22 @@ footer{text-align:center;padding:25px;background:#111a30;color:#ddd}
   #photoViewer{
   display:none;
   position:fixed;
-  z-index:9999;
   inset:0;
-  background:rgba(0,0,0,0.95);
-  justify-content:center;
-  align-items:center;
-}
-#photoViewer{
-  display:none;
-  position:fixed;
+  width:100%;
+  height:100%;
   z-index:99999;
-  inset:0;
-  width:100vw;
-  height:100vh;
   background:rgba(0,0,0,0.97);
   justify-content:center;
   align-items:center;
 }
 
 #photoViewer img{
+  width:96vw;
+  height:90vh;
   max-width:96vw;
   max-height:90vh;
-  width:auto;
-  height:auto;
   object-fit:contain;
+  border-radius:8px;
 }
 
 #photoViewer span{
@@ -79,8 +71,12 @@ footer{text-align:center;padding:25px;background:#111a30;color:#ddd}
   color:white;
   font-size:40px;
   cursor:pointer;
+  z-index:100000;
 }
+
 .gallery img{
+  cursor:pointer;
+}
   cursor:pointer;
 }
 </style>
