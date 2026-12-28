@@ -52,11 +52,26 @@ footer{text-align:center;padding:25px;background:#111a30;color:#ddd}
   justify-content:center;
   align-items:center;
 }
+#photoViewer{
+  display:none;
+  position:fixed;
+  z-index:99999;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  background:rgba(0,0,0,0.97);
+  justify-content:center;
+  align-items:center;
+}
+
 #photoViewer img{
-  max-width:95%;
+  max-width:96vw;
   max-height:90vh;
+  width:auto;
+  height:auto;
   object-fit:contain;
 }
+
 #photoViewer span{
   position:absolute;
   top:15px;
@@ -139,8 +154,8 @@ footer{text-align:center;padding:25px;background:#111a30;color:#ddd}
   
 </section>
 <div id="photoViewer" onclick="this.style.display='none'">
-  <span>&times;</span>
-  <img id="fullPhoto" src="">
+  <span onclick="document.getElementById('photoViewer').style.display='none'">&times;</span>
+  <img id="fullPhoto" src="" onclick="event.stopPropagation()">
 </div>
   
 <section id="booking">
