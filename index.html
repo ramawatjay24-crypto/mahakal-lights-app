@@ -208,6 +208,15 @@ let msg="MAHAKAL LIGHTS Booking%0AName: "+encodeURIComponent(n)+
 window.open("https://wa.me/919413572848?text="+msg,"_blank");
 }
 </script>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register(
+      "/mahakal-lights-app/service-worker.js"
+    );
+  });
+}
+</script>
 </body>
 </html>
 
